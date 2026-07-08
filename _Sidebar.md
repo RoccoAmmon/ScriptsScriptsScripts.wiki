@@ -4,3 +4,5 @@
 - [🖥️ Citrix PVS Optimierung](Citrix-PVS-Optimierung.md)
 - [📊 System-Status Report](System-Status-Report.md)
 - [⚙️ Voraussetzungen](Voraussetzungen.md)
+- [🐛 Fehlerbehebung](Fehlerbehebung.md)
+- [📜 Changelog](Changelog.md)

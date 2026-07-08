@@ -1,0 +1,87 @@
+# 📜 Changelog
+
+Alle relevanten Änderungen an den Skripten in diesem Repository werden hier dokumentiert.
+
+---
+
+## 🖥️ Citrix PVS Optimierung (`Optimierung_Citrix_PVS.ps1`)
+
+### Version 4.8 (aktuell)
+
+- ✨ **3-stufige NIC-Energieverwaltung** (WMI → Registry → Cmdlet-Fallback)
+- ✨ **Farbige GUI** mit hellem, freundlichem Farbschema
+- ✨ **Live-Log** in RichTextBox mit farbigen Einträgen
+- ✨ **Rollback** für alle Einstellungen (Offloads, IPv6, NetBIOS, Energieplan, Ruhezustand)
+- ✨ **IdleInWorkingState**-Registry-Wert wird gesichert und zurückgesetzt
+- ✨ **Log leeren**-Button in der GUI
+- ✨ **Globales TCP Task Offload** wird deaktiviert und zurückgesetzt
+
+### Version 4.0 (Vorgänger)
+
+- ✨ GUI mit WinForms und Live-Log
+- ✨ Backup als JSON-Datei
+- ✨ Rollback-Funktion für Offload-Einstellungen
+- ✨ IPv6- und NetBIOS-Deaktivierung
+
+### Version 3.0
+
+- ✨ Automatische Sicherung vor Änderungen
+- ✨ Deaktivierung von IPv4/TCP/UDP Checksum Offload
+- ✨ Jumbo Packet auf 1514 setzen
+
+### Version 2.0
+
+- ✨ Unterstützung für mehrere Netzwerkadapter
+- ✨ Verbessertes Logging
+
+### Version 1.0
+
+- 🎉 Erste Veröffentlichung
+- Basis-Funktionen zur Netzwerkoptimierung
+
+---
+
+## 📊 System-Status Application-Fehler-Report (`System-Status-Application-Fehler-Report.ps1`)
+
+### Version 1.3 (aktuell)
+
+- ✨ **Ampel-Anzeige** für freien Arbeitsspeicher (zusätzlich zu Speicherplatz und VHDX)
+- ✨ **Farbige Hervorhebungen** für EXE (grün), DLL (rot), Ausnahmecodes (gelb), OOM (rot)
+- ✨ **Interaktive Filter** im HTML-Report (Server, Quelle, Volltextsuche)
+- ✨ **Spaltensortierung** per Klick auf Überschrift
+- ✨ **Countdown** bis zur nächsten Aktualisierung im Intervall-Modus
+- ✨ **Level-Farben** in der Tabelle (Error/Warning/Information)
+- ✨ **Verbesserte HTML-Struktur** mit StringBuilder (keine Here-String-Probleme)
+
+### Version 1.2
+
+- ✨ Ampel-Anzeige für Speicherplatz D: und mcsdif.vhdx-Größe
+- ✨ Auto-Refresh per `-Interval`-Parameter
+- ✨ Meta-Refresh-Tag im HTML-Header
+- ✨ Service Control Manager und Resource Exhaustion als Quellen
+
+### Version 1.1
+
+- ✨ Unterstützung für Application Error, Application Hang, Application Popup
+- ✨ HTML-Export mit CSS-Styling
+- ✨ Parameter `-SearchBase`, `-OutputPath`, `-DaysBack`
+
+### Version 1.0
+
+- 🎉 Erste Veröffentlichung
+- Basis-Eventlog-Sammlung über mehrere Server
+
+---
+
+## Repository
+
+### 2025
+
+- ✨ Wiki-Dokumentation erstellt (Home, Citrix-PVS-Optimierung, System-Status-Report, Voraussetzungen, Fehlerbehebung, Changelog)
+- ✨ README.md mit Badges und Übersicht
+- ✨ MIT-Lizenz hinzugefügt
+- ✨ .gitignore für PowerShell-Projekte
+
+---
+
+<sub>© Rocco Ammon · MIT-Lizenz</sub>
