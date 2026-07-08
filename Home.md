@@ -45,14 +45,6 @@ Dieses Repository enthält derzeit **zwei Hauptskripte** für unterschiedliche A
 
 ```
 ScriptsScriptsScripts/
-├── .wiki/                          # Wiki-Dokumentation (Markdown)
-│   ├── Home.md
-│   ├── Citrix-PVS-Optimierung.md
-│   ├── System-Status-Report.md
-│   ├── Voraussetzungen.md
-│   ├── Fehlerbehebung.md
-│   ├── Changelog.md
-│   └── _Sidebar.md
 ├── Citrix/
 │   ├── Optimierung_Citrix_PVS.ps1   # PVS Target Device Optimierung
 │   └── System-Status-Application-Fehler-Report.ps1  # HTML-Report
