@@ -43,7 +43,38 @@ Alle relevanten Änderungen an den Skripten in diesem Repository werden hier dok
 
 ## 📊 System-Status Application-Fehler-Report (`System-Status-Application-Fehler-Report.ps1`)
 
-### Version 1.3 (aktuell)
+### Version 1.11 (aktuell)
+
+- ✨ **Alle Schwellwerte als Variablen** – `$ThresholdDiskFreeRed/Yellow`, `$ThresholdVhdxRed/Yellow`, `$ThresholdMemFreeRed/Yellow`, `$ThresholdCpuRed/Yellow`, `$ThresholdPageFileRed/Yellow`, `$ThresholdSessionRed/Yellow` am Skript-Anfang zur einfachen Anpassung
+- ✨ **Medico Update-Version** – liest neueste `medicoupdateservice_update_*.txt` aus `Y:\updateservice.log`, extrahiert Versionsnummer, zeigt Abweichungen zu Server-Höchstversion rot an 🔴
+- ✨ **EnableMedicoCheck-Variable** – Medico-Abfrage aktivieren/deaktivieren, blendet bei `$false` auch die Spalte aus
+- ✨ **ThrottleLimit-Variable** – parallele Server-Abfragen steuern (default 15, beeinflußt Performance)
+- ✨ **Sessions als Ampel-Box** – aktive Sessions farbig dargestellt (0–10 🟢 / 11–13 🟡 / 14+ 🔴)
+- ✨ **Weitere Dienste ergänzt** – cyserver (Cortex), WemAgentSvc (WEM), BrokerAgent (Broker) neben FSLogix-Diensten
+
+### Version 1.10
+
+- ✨ **CPU-Auslastung** pro Server – via WMI Win32_Processor.LoadPercentage, Ampelfarben <75% 🟢 / 75–90% 🟡 / ≥90% 🔴
+- ✨ **Auslagerungsdatei (Pagefile)** – aktuelle Belegung in MB mit Prozent-Ampel (Win32_PageFileUsage)
+- ✨ **FSLogix-Dienststatus** – farbige Anzeige (Running=🟢, Stopped=🔴) für alle FSLogix-Dienste pro Server
+- ✨ Ampel-Tabelle um 3 Spalten erweitert (CPU, Pagefile, FSLogix)
+
+### Version 1.9
+
+- ✨ **In-Page-Modal** statt `window.open` – Popup-Blocker-sicher, CSS-Overlay `display: flex/none`
+- ✨ **Modal-CSS** ergänzt (fehlte komplett – Overlay wurde nicht dargestellt)
+- ✨ **Logging nach `C:\ScriptLog`** – zentrale Logdatei für alle Skript-Durchläufe
+- ✨ **System-Account-Filter** – `NT-AUTORITÄT\SYSTEM`, `LOCAL SERVICE`, `NETWORK SERVICE` werden aus Session-RAM gefiltert
+- ✨ **Browser-Piepton** bei neuen Einträgen (AudioContext via JavaScript)
+- ✨ **Array.isArray-Check** für PS5.1-`ConvertTo-Json`-Bug (Einzel-Elemente wurden als Objekt statt Array serialisiert)
+- ✨ **Fehlerbehandlung** in try/catch-Blöcken für alle Remote-Abfragen
+
+### Version 1.8
+
+- ✨ **Verbesserte HTML-Struktur** mit StringBuilder (keine Here-String-Probleme)
+- ✨ **Filter-Leiste** für Server und Quelle im HTML-Report
+
+### Version 1.3
 
 - ✨ **Ampel-Anzeige** für freien Arbeitsspeicher (zusätzlich zu Speicherplatz und VHDX)
 - ✨ **Farbige Hervorhebungen** für EXE (grün), DLL (rot), Ausnahmecodes (gelb), OOM (rot)

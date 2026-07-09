@@ -21,11 +21,12 @@ Dieses Repository enthält derzeit **zwei Hauptskripte** für unterschiedliche A
 
 - 🔧 **Vollständiges Rollback** – Jede Optimierung kann rückgängig gemacht werden
 - 📡 **Live-Log GUI** mit farbiger Fortschrittsanzeige (WinForms)
-- 🟢🟡🔴 **Ampel-Status** für Speicherplatz, VHDX-Größe & RAM
+- 🟢🟡🔴 **Ampel-Status** für Speicherplatz, VHDX-Größe, RAM, **CPU** & **Pagefile**
 - 🔄 **Auto-Refresh** des HTML-Reports per `-Interval`-Parameter
 - 🎨 **Farbige Hervorhebungen** im HTML-Report (EXE/DLL/Ausnahmecodes)
 - 🔍 **Interaktive Filter** im Browser (Server, Quelle, Volltextsuche)
 - 🛡️ **3-stufige Methode** zur Deaktivierung der NIC-Energieverwaltung
+- 💾 **FSLogix-Dienststatus** live pro Server in der Ampel-Tabelle
 
 ---
 
@@ -33,11 +34,11 @@ Dieses Repository enthält derzeit **zwei Hauptskripte** für unterschiedliche A
 
 | Seite | Inhalt |
 |------|--------|
-| [🖥️ Citrix PVS Optimierung →](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Citrix-PVS-Optimierung) | Vollständige Dokumentation des PVS-Optimierungsskripts |
-| [📊 System-Status Report →](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/System-Status-Report) | Detaillierte Beschreibung des Monitoring-Reports |
-| [⚙️ Voraussetzungen →](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Voraussetzungen) | Systemanforderungen, Module, Encoding |
-| [🐛 Fehlerbehebung →](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Fehlerbehebung) | Bekannte Probleme und Lösungen |
-| [📜 Changelog →](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Changelog) | Versionshistorie aller Skripte |
+| [🖥️ Citrix PVS Optimierung →](./Citrix-PVS-Optimierung.md) | Vollständige Dokumentation des PVS-Optimierungsskripts |
+| [📊 System-Status Report →](./System-Status-Report.md) | Detaillierte Beschreibung des Monitoring-Reports |
+| [⚙️ Voraussetzungen →](./Voraussetzungen.md) | Systemanforderungen, Module, Encoding |
+| [🐛 Fehlerbehebung →](./Fehlerbehebung.md) | Bekannte Probleme und Lösungen |
+| [📜 Changelog →](./Changelog.md) | Versionshistorie aller Skripte |
 
 ---
 

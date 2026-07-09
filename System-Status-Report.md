@@ -1,7 +1,7 @@
 # 📊 System-Status Application-Fehler-Report
 
 **Skript:** `Citrix/System-Status-Application-Fehler-Report.ps1`  
-**Version:** 1.3 · **Autor:** Rocco Ammon
+**Version:** 1.11 · **Autor:** Rocco Ammon
 
 ---
 
@@ -31,16 +31,45 @@ Das Skript durchsucht zwei Haupt-Logs nach mehreren Quellen:
 
 ## 🟢🟡🔴 Ampel-Anzeigen (Statusübersicht)
 
-Für jeden Server werden drei Metriken als **Ampel** dargestellt:
+Für jeden Server werden mehrere Metriken als **Ampel** dargestellt. **Alle Schwellwerte sind am Anfang des Skripts als Variablen definiert** und können jederzeit angepasst werden:
 
-| Metrik | Quelle | Ampel-Schwellwerte |
-|--------|--------|-------------------|
-| **Freier Speicherplatz D:** | WMI `Win32_LogicalDisk` | 🟢 ≥20% · 🟡 10–20% · 🔴 <10% |
-| **Größe `mcsdif.vhdx`** | Dateisystem (Invoke-Command) | 🟢 ≤20 GB · 🟡 20–30 GB · 🔴 >30 GB |
-| **Freier Arbeitsspeicher** | WMI `Win32_OperatingSystem` | 🟢 ≥20% · 🟡 10–20% · 🔴 <10% |
+| Metrik | Quelle | Standard-Schwellwerte | Variable |
+|--------|--------|----------------------|----------|
+| **Freier Speicherplatz D:** | WMI `Win32_LogicalDisk` | 🟢 ≥20% · 🟡 10–20% · 🔴 <10% | `$ThresholdDiskFreeRed`, `$ThresholdDiskFreeYellow` |
+| **Größe `mcsdif.vhdx`** | Dateisystem (Invoke-Command) | 🟢 ≤20 GB · 🟡 20–30 GB · 🔴 >30 GB | `$ThresholdVhdxRed`, `$ThresholdVhdxYellow` |
+| **Freier Arbeitsspeicher** | WMI `Win32_OperatingSystem` | 🟢 ≥20% · 🟡 10–20% · 🔴 <10% | `$ThresholdMemFreeRed`, `$ThresholdMemFreeYellow` |
+| **CPU-Auslastung** | WMI `Win32_Processor` (LoadPercentage) | 🟢 <75% · 🟡 75–90% · 🔴 ≥90% | `$ThresholdCpuRed`, `$ThresholdCpuYellow` |
+| **Auslagerungsdatei** | WMI `Win32_PageFileUsage` | 🟢 <75% · 🟡 75–90% · 🔴 ≥90% | `$ThresholdPageFileRed`, `$ThresholdPageFileYellow` |
+| **Aktive Sessions** | `Get-Process explorer.exe` / `query user` | 🟢 0–10 · 🟡 11–13 · 🔴 ≥14 | `$ThresholdSessionRed`, `$ThresholdSessionYellow` |
+| **FSLogix-Dienste** | `Get-Service` (DisplayName *FSLogix*) | 🟢 Running · 🔴 Stopped | – |
+| **Medico Update-Version** | `Y:\updateservice.log` (neueste Datei) | 🟢 aktuell · 🔴 veraltet | `$EnableMedicoCheck` (ein/aus) |
 
 > 💡 Die `mcsdif.vhdx` ist die Write-Cache-Datei von Citrix PVS. Eine stark wachsende Datei
 > deutet auf viele Schreibzugriffe hin – möglicherweise ein Hinweis auf ein Problem.
+
+---
+
+## 🛡️ FSLogix-Dienste & weitere Dienste
+
+Das Skript überwacht folgende Dienste mit farbigen Ampeln (Running=🟢, Stopped=🔴):
+
+| Dienst | Abkürzung | Name in Windows |
+|--------|-----------|-------------||
+| **Cortex** | Cortex | `cyserver` |
+| **FSLogix VHD** | FSL VHD | `frxccds` |
+| **FSLogix App** | FSL App | `frxsvc` |
+| **WEM** | WEM | `WemAgentSvc` |
+| **Broker** | Broker | `BrokerAgent` |
+
+---
+
+## 📦 Medico Update-Version
+
+Das Skript liest die **neueste `medicoupdateservice_update_*.txt`** aus dem Ordner `Y:\updateservice.log` pro Server und extrahiert die Versionsnummer (Format: `20260709_060000000`).
+
+- **Grüne Ampel:** Server hat die aktuelle Version
+- **Rote Ampel:** Server hat eine veraltete Version (älter als die höchste im Netzwerk)
+- **Deaktivierbar:** `$EnableMedicoCheck = $false` deaktiviert die Abfrage und blendet die Spalte aus
 
 ---
 
@@ -67,6 +96,13 @@ Die generierte HTML-Datei enthält **Client-seitiges JavaScript** für:
 | **📋 Filter nach Server** | Dropdown-Filter für Server-Name |
 | **📋 Filter nach Quelle** | Dropdown-Filter für Event-Quelle |
 | **↕ Spaltensortierung** | Klick auf Spaltenüberschrift sortiert auf-/absteigend |
+| **🖱️ In-Page-Modal** | Klick auf Prozess-Anzahl öffnet Prozessliste als Overlay (kein Popup) |
+| **🟢 CPU-Ampel** | CPU-Auslastung pro Server mit Ampel (grün/gelb/rot) |
+| **💾 Pagefile-Ampel** | Auslagerungsdatei-Belegung mit Ampel |
+| **📊 Sessions-Box** | Aktive Sessions als Ampel-Box (grün/gelb/rot) |
+| **🛡️ FSLogix-Status** | Dienststatus farbig (Running=grün, Stopped=rot) |
+| **📦 Medico-Version** | Update-Version mit Rot-Markierung bei älteren Versionen |
+| **�🔇 Browser-Piepton** | Audio-Benachrichtigung bei neuen Event-Einträgen |
 | **⏱ Countdown** | Im Intervall-Modus: Anzeige der Zeit bis zur nächsten Aktualisierung |
 | **🔄 Auto-Refresh** | Meta-Refresh-Tag aktualisiert die Seite automatisch |
 
@@ -109,26 +145,73 @@ Die generierte HTML-Datei enthält **Client-seitiges JavaScript** für:
 | `-Interval` | ❌ | `int` | `0` | Intervall in Minuten (0 = einmalig, >0 = Dauerbetrieb) |
 
 ---
+## ⚙️ Konfiguration: Schwellwerte anpassen
 
+Am **Anfang des Skripts** (ab ca. Zeile 74) sind alle Schwellwerte und Feature-Flags als Variablen definiert:
+
+```powershell
+# --- Schwellwerte Ampeln (anpassbar) ---
+$ThresholdDiskFreeRed    = 10   # Frei Speicher D: unter X% = rot
+$ThresholdDiskFreeYellow = 20   # Frei Speicher D: unter X% = gelb
+$ThresholdVhdxRed        = 30   # mcsdif.vhdx über X GB = rot
+$ThresholdVhdxYellow     = 20   # mcsdif.vhdx über X GB = gelb
+$ThresholdMemFreeRed     = 10   # Freier RAM unter X% = rot
+$ThresholdMemFreeYellow  = 20   # Freier RAM unter X% = gelb
+$ThresholdCpuRed         = 90   # CPU-Auslastung über X% = rot
+$ThresholdCpuYellow      = 75   # CPU-Auslastung über X% = gelb
+$ThresholdPageFileRed    = 90   # Pagefile-Auslastung über X% = rot
+$ThresholdPageFileYellow = 75   # Pagefile-Auslastung über X% = gelb
+$ThresholdSessionRed     = 14   # Sessions über X = rot
+$ThresholdSessionYellow  = 11   # Sessions über X = gelb
+$EnableMedicoCheck       = $true     # Medico-Abfrage ein/aus
+$ThrottleLimit           = 15        # Parallele Server-Abfragen (1–32 empfohlen)
+```
+
+**Einfach die Zahlen anpassen und das Skript erneut ausführen!**
+
+### Beispiel: Strengere CPU-Schwelle
+
+```powershell
+$ThresholdCpuYellow = 60   # 🟡 ab 60% gelb statt 75%
+$ThresholdCpuRed    = 80   # 🔴 ab 80% rot statt 90%
+```
+
+### Beispiel: Medico deaktivieren
+
+```powershell
+$EnableMedicoCheck = $false   # Medico-Abfrage wird übersprungen, Spalte ausgeblendet
+```
+
+### Beispiel: Mehr parallele Server-Abfragen
+
+```powershell
+$ThrottleLimit = 25   # Parallel 25 Server statt 15 (bei leistungsstarkem Computer)
+```
+
+---
 ## 🏗️ Technischer Ablauf
 
 ```mermaid
 flowchart TD
     A[Start] --> B[AD-Abfrage: Computer in OU]
-    B --> C{Für jeden Server}
+    B --> C{Für jeden Server parallel}
     C --> D[Get-WinEvent: Application Error/Hang]
     C --> E[Get-WinEvent: Application Popup]
     C --> F[Get-WinEvent: Service Control Manager]
     C --> G[Get-WinEvent: Resource Exhaustion]
     C --> H[WMI: Speicherplatz D:]
-    C --> I[Invoke-Command: mcsdif.vhdx]
+    C --> I[Invoke-Command: mcsdif.vhdx + Medico]
     C --> J[WMI: Arbeitsspeicher]
-    D & E & F & G & H & I & J --> K[HTML generieren]
-    K --> L[Datei schreiben + Browser öffnen]
-    L --> M{Interval > 0?}
-    M -->|Ja| N[Sleep Interval Min.]
-    N --> C
-    M -->|Nein| O[Ende]
+    C --> K[WMI: CPU-Auslastung]
+    C --> L[WMI: Pagefile]
+    C --> M[Get-Service: FSLogix-Dienste]
+    D & E & F & G & H & I & J & K & L & M --> N[Ergebnisse sammeln]
+    N --> O[HTML generieren]
+    O --> P[Datei schreiben + Browser öffnen]
+    P --> Q{Interval > 0?}
+    Q -->|Ja| R[Sleep Interval Min.]
+    R --> C
+    Q -->|Nein| S[Ende]
 ```
 
 ---
@@ -139,6 +222,7 @@ flowchart TD
 - Der ausführende Benutzer benötigt **Leseberechtigung** für die Eventlogs der Zielserver
 - Bei Firewall-blockierten Servern erscheint eine Warnung, der Report wird trotzdem erstellt
 - Die `mcsdif.vhdx`-Abfrage setzt voraus, dass die Datei unter `D:\mcsdif.vhdx` liegt
+- Medico-Abfrage: `Y:\updateservice.log` muss existieren; kann per `$EnableMedicoCheck = $false` ausgeschaltet werden
 
 ---
 
