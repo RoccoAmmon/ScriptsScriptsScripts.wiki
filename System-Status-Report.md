@@ -1,7 +1,7 @@
 # 📊 System-Status Application-Fehler-Report
 
 **Skript:** `Citrix/System-Status-Application-Fehler-Report.ps1`  
-**Version:** 1.3 · **Autor:** Rocco Ammon
+**Version:** 1.9 · **Autor:** Rocco Ammon
 
 ---
 
@@ -67,6 +67,8 @@ Die generierte HTML-Datei enthält **Client-seitiges JavaScript** für:
 | **📋 Filter nach Server** | Dropdown-Filter für Server-Name |
 | **📋 Filter nach Quelle** | Dropdown-Filter für Event-Quelle |
 | **↕ Spaltensortierung** | Klick auf Spaltenüberschrift sortiert auf-/absteigend |
+| **🖱️ In-Page-Modal** | Klick auf Prozess-Anzahl öffnet Prozessliste als Overlay (kein Popup) |
+| **🔇 Browser-Piepton** | Audio-Benachrichtigung bei neuen Event-Einträgen |
 | **⏱ Countdown** | Im Intervall-Modus: Anzeige der Zeit bis zur nächsten Aktualisierung |
 | **🔄 Auto-Refresh** | Meta-Refresh-Tag aktualisiert die Seite automatisch |
 
