@@ -1,7 +1,7 @@
 # 📊 System-Status Application-Fehler-Report
 
 **Skript:** `Citrix/System-Status-Application-Fehler-Report.ps1`  
-**Version:** 1.11 · **Autor:** Rocco Ammon
+**Version:** 1.10 · **Autor:** Rocco Ammon
 
 ---
 
