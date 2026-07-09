@@ -1,7 +1,7 @@
 # 📊 System-Status Application-Fehler-Report
 
 **Skript:** `Citrix/System-Status-Application-Fehler-Report.ps1`  
-**Version:** 1.9 · **Autor:** Rocco Ammon
+**Version:** 1.10 · **Autor:** Rocco Ammon
 
 ---
 
@@ -38,6 +38,9 @@ Für jeden Server werden drei Metriken als **Ampel** dargestellt:
 | **Freier Speicherplatz D:** | WMI `Win32_LogicalDisk` | 🟢 ≥20% · 🟡 10–20% · 🔴 <10% |
 | **Größe `mcsdif.vhdx`** | Dateisystem (Invoke-Command) | 🟢 ≤20 GB · 🟡 20–30 GB · 🔴 >30 GB |
 | **Freier Arbeitsspeicher** | WMI `Win32_OperatingSystem` | 🟢 ≥20% · 🟡 10–20% · 🔴 <10% |
+| **CPU-Auslastung** | WMI `Win32_Processor` (LoadPercentage) | 🟢 <75% · 🟡 75–90% · 🔴 ≥90% |
+| **Auslagerungsdatei** | WMI `Win32_PageFileUsage` | 🟢 <75% · 🟡 75–90% · 🔴 ≥90% |
+| **FSLogix-Dienste** | `Get-Service` (DisplayName *FSLogix*) | 🟢 Running · 🔴 Stopped |
 
 > 💡 Die `mcsdif.vhdx` ist die Write-Cache-Datei von Citrix PVS. Eine stark wachsende Datei
 > deutet auf viele Schreibzugriffe hin – möglicherweise ein Hinweis auf ein Problem.
@@ -68,7 +71,10 @@ Die generierte HTML-Datei enthält **Client-seitiges JavaScript** für:
 | **📋 Filter nach Quelle** | Dropdown-Filter für Event-Quelle |
 | **↕ Spaltensortierung** | Klick auf Spaltenüberschrift sortiert auf-/absteigend |
 | **🖱️ In-Page-Modal** | Klick auf Prozess-Anzahl öffnet Prozessliste als Overlay (kein Popup) |
-| **🔇 Browser-Piepton** | Audio-Benachrichtigung bei neuen Event-Einträgen |
+| **� CPU-Ampel** | CPU-Auslastung pro Server mit Ampel (grün/gelb/rot) |
+| **💾 Pagefile-Ampel** | Auslagerungsdatei-Belegung mit Ampel |
+| **🛡️ FSLogix-Status** | Dienststatus farbig (Running=grün, Stopped=rot) |
+| **�🔇 Browser-Piepton** | Audio-Benachrichtigung bei neuen Event-Einträgen |
 | **⏱ Countdown** | Im Intervall-Modus: Anzeige der Zeit bis zur nächsten Aktualisierung |
 | **🔄 Auto-Refresh** | Meta-Refresh-Tag aktualisiert die Seite automatisch |
 

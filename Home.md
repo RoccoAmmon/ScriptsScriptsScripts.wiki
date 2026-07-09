@@ -21,11 +21,12 @@ Dieses Repository enthält derzeit **zwei Hauptskripte** für unterschiedliche A
 
 - 🔧 **Vollständiges Rollback** – Jede Optimierung kann rückgängig gemacht werden
 - 📡 **Live-Log GUI** mit farbiger Fortschrittsanzeige (WinForms)
-- 🟢🟡🔴 **Ampel-Status** für Speicherplatz, VHDX-Größe & RAM
+- 🟢🟡🔴 **Ampel-Status** für Speicherplatz, VHDX-Größe, RAM, **CPU** & **Pagefile**
 - 🔄 **Auto-Refresh** des HTML-Reports per `-Interval`-Parameter
 - 🎨 **Farbige Hervorhebungen** im HTML-Report (EXE/DLL/Ausnahmecodes)
 - 🔍 **Interaktive Filter** im Browser (Server, Quelle, Volltextsuche)
 - 🛡️ **3-stufige Methode** zur Deaktivierung der NIC-Energieverwaltung
+- 💾 **FSLogix-Dienststatus** live pro Server in der Ampel-Tabelle
 
 ---
 

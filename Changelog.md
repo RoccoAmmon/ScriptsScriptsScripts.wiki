@@ -43,7 +43,14 @@ Alle relevanten Änderungen an den Skripten in diesem Repository werden hier dok
 
 ## 📊 System-Status Application-Fehler-Report (`System-Status-Application-Fehler-Report.ps1`)
 
-### Version 1.9 (aktuell)
+### Version 1.10 (aktuell)
+
+- ✨ **CPU-Auslastung** pro Server – via WMI Win32_Processor.LoadPercentage, Ampelfarben <75% 🟢 / 75–90% 🟡 / ≥90% 🔴
+- ✨ **Auslagerungsdatei (Pagefile)** – aktuelle Belegung in MB mit Prozent-Ampel (Win32_PageFileUsage)
+- ✨ **FSLogix-Dienststatus** – farbige Anzeige (Running=🟢, Stopped=🔴) für alle FSLogix-Dienste pro Server
+- ✨ Ampel-Tabelle um 3 Spalten erweitert (CPU, Pagefile, FSLogix)
+
+### Version 1.9
 
 - ✨ **In-Page-Modal** statt `window.open` – Popup-Blocker-sicher, CSS-Overlay `display: flex/none`
 - ✨ **Modal-CSS** ergänzt (fehlte komplett – Overlay wurde nicht dargestellt)
