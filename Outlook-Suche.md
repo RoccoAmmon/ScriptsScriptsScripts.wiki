@@ -1,7 +1,7 @@
 # 📧 Outlook-Mail-Explorer
 
 **Skript:** `Outlook/Outlook-Mail-Explorer.ps1`  
-**Version:** 1.1 · **Autor:** Rocco Ammon
+**Version:** 1.2 · **Autor:** Rocco Ammon · **Datum:** 2026-07-12
 
 ---
 
@@ -30,6 +30,8 @@ Vorschau angezeigt, Anhänge geöffnet/gespeichert und Mails weitergeleitet werd
 | **Vorschau** | Mail-Inhalt per Klick anzeigen |
 | **Anhänge öffnen** | Doppelklick oder Button – speichert Anhang temporär und öffnet ihn |
 | **Weiterleitung** | Ganze Mail oder nur Anhänge an eine E-Mail-Adresse weiterleiten |
+| **PDF-Filter** | Optional nur PDF-Anhänge weiterleiten (in Kombination mit „Nur Anhang") |
+| **Navigation (▲/▼)** | Vorherige/nächste Mail in der Trefferliste per Knopfdruck |
 | **Weiterleitungs-Historie** | JSON-Datei merkt sich, welche Mail wann an wen weitergeleitet wurde |
 | **Weiterleitungs-Status** | Spalte zeigt „Ja" wenn Mail bereits an die eingetragene Adresse gesendet wurde |
 | **Suchabbruch** | Jederzeit per Knopf abbrechbar |
@@ -57,12 +59,14 @@ Mit **„Abbrechen"** kann die Suche jederzeit gestoppt werden.
 - **Doppelklick auf eine Mail** → gleiche Funktion
 - **Klick auf einen Anhang** in der Anhangsliste → öffnet die Datei
 - **Spaltenklick** → sortiert die Liste auf-/absteigend
+- **▲/▼-Buttons** → blättern vor/zurück in der Trefferliste
 
 ### 5. Weiterleitung
 1. Zieladresse in das Textfeld eingeben
-2. Checkbox **„Nur Anhang weiterleiten"** optionmal setzen
-3. Eine oder mehrere Mails auswählen (Strg+Klick)
-4. **„Ausgewählte weiterleiten"** klicken
+2. Checkbox **„Nur Anhang weiterleiten"** optional setzen
+3. Bei Bedarf **„Nur PDF-Anhänge"** aktivieren (filtert auf PDF-Dateien)
+4. Eine oder mehrere Mails auswählen (Strg+Klick)
+5. **„Ausgewählte weiterleiten"** klicken
 
 Die Weiterleitungs-Historie wird automatisch gepflegt. Bereits gesendete Mails
 werden erkannt und gemeldet.
@@ -106,6 +110,15 @@ Das Skript erzeugt folgende Dateien:
 ---
 
 ## 📝 Changelog
+
+### v1.2 (2026-07-12)
+- PDF-Filter: optional nur PDF-Anhänge bei Weiterleitung
+- Navigations-Buttons (▲/▼) zum Durchblättern der Trefferliste
+- Layoutfix: mehr Abstand zwischen Ergebnisliste und Anhang-Bereich
+- Schrift optimiert auf Tahoma 10pt (schärfere Darstellung)
+- AutoScaleMode = Font für bessere HiDPI-Unterstützung
+- Outlook-Icon entfernt (rechtliche Gründe)
+- Label „Anhänge:" fett und besser positioniert
 
 ### v1.1 (2026-07-11)
 - Spaltensortierung per Klick auf Spaltenüberschrift
