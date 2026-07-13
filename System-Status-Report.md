@@ -1,7 +1,7 @@
 # 📊 System-Status Application-Fehler-Report
 
 **Skript:** `Citrix/System-Status-Application-Fehler-Report.ps1`  
-**Version:** 1.10 · **Autor:** Rocco Ammon
+**Version:** 1.12 · **Autor:** Rocco Ammon
 
 ---
 
@@ -42,6 +42,8 @@ Für jeden Server werden mehrere Metriken als **Ampel** dargestellt. **Alle Schw
 | **Auslagerungsdatei** | WMI `Win32_PageFileUsage` | 🟢 <75% · 🟡 75–90% · 🔴 ≥90% | `$ThresholdPageFileRed`, `$ThresholdPageFileYellow` |
 | **Aktive Sessions** | `Get-Process explorer.exe` / `query user` | 🟢 0–10 · 🟡 11–13 · 🔴 ≥14 | `$ThresholdSessionRed`, `$ThresholdSessionYellow` |
 | **FSLogix-Dienste** | `Get-Service` (DisplayName *FSLogix*) | 🟢 Running · 🔴 Stopped | – |
+| **Citrix CVAD Registration** | Registry `HKLM\SOFTWARE\Citrix\VirtualDesktopAgent\State` (Value `Registered`) | 🟢 Registered · 🟡 Registering · 🔴 Unregistered | – |
+| **Citrix Wartungsmodus** | Registry `HKLM\SOFTWARE\Policies\Citrix\DesktopServer` (Value `MaintenanceMode`) | 🟢 Nein · 🟡 Wartung | – |
 | **Medico Update-Version** | `Y:\updateservice.log` (neueste Datei) | 🟢 aktuell · 🔴 veraltet | `$EnableMedicoCheck` (ein/aus) |
 
 > 💡 Die `mcsdif.vhdx` ist die Write-Cache-Datei von Citrix PVS. Eine stark wachsende Datei

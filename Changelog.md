@@ -43,7 +43,14 @@ Alle relevanten Änderungen an den Skripten in diesem Repository werden hier dok
 
 ## 📊 System-Status Application-Fehler-Report (`System-Status-Application-Fehler-Report.ps1`)
 
-### Version 1.11 (aktuell)
+### Version 1.12 (aktuell)
+
+- ✨ **Citrix CVAD Registration** – Registry-Abfrage via `HKLM\SOFTWARE\Citrix\VirtualDesktopAgent\State\Registered` (0=Unregistered, 1=Registering, 2=Registered) als Ampel 🟢🟡🔴
+- ✨ **Citrix Wartungsmodus** – Registry-Abfrage via `HKLM\SOFTWARE\Policies\Citrix\DesktopServer\MaintenanceMode` – grün "Nein" / gelb "Wartung"
+- ✨ **Kompakte Spaltenköpfe** – `Registriert` | `Wartung` | `Frei D:` | `mcsdif` | `frei RAM` | `CPU %` | `Pagefile`
+- ✨ **Keine Broker/Controller-Abfrage nötig** – läuft komplett per Registry auf dem VDA (ideal für Citrix Cloud)
+
+### Version 1.11
 
 - ✨ **Alle Schwellwerte als Variablen** – `$ThresholdDiskFreeRed/Yellow`, `$ThresholdVhdxRed/Yellow`, `$ThresholdMemFreeRed/Yellow`, `$ThresholdCpuRed/Yellow`, `$ThresholdPageFileRed/Yellow`, `$ThresholdSessionRed/Yellow` am Skript-Anfang zur einfachen Anpassung
 - ✨ **Medico Update-Version** – liest neueste `medicoupdateservice_update_*.txt` aus `Y:\updateservice.log`, extrahiert Versionsnummer, zeigt Abweichungen zu Server-Höchstversion rot an 🔴
