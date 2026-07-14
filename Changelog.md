@@ -43,7 +43,14 @@ Alle relevanten Änderungen an den Skripten in diesem Repository werden hier dok
 
 ## 📊 System-Status Application-Fehler-Report (`System-Status-Application-Fehler-Report.ps1`)
 
-### Version 1.12 (aktuell)
+### Version 1.13 (aktuell)
+
+- ✨ **WEM Sync Alterserkennung** – Timestamp >8h alt = rote Ampel 🔴, sonst grün 🟢
+- ✨ **Fettschrift (font-weight:700)** in allen Ampeln – bessere Lesbarkeit
+- ✨ **WEM Sync als Ampel-Box** – einheitliches Erscheinungsbild mit allen anderen Statusfeldern
+- 🐛 **CSS/HTML-Syntax korrigiert** – Escape-Sequenzen und fehlende if/else-Struktur gefixt
+
+### Version 1.12
 
 - ✨ **Citrix CVAD Registration** – Registry-Abfrage via `HKLM\SOFTWARE\Citrix\VirtualDesktopAgent\State\Registered` (0=Unregistered, 1=Registering, 2=Registered) als Ampel 🟢🟡🔴
 - ✨ **Citrix Wartungsmodus** – Registry-Abfrage via `HKLM\SOFTWARE\Policies\Citrix\DesktopServer\MaintenanceMode` – grün "Nein" / gelb "Wartung"

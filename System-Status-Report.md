@@ -1,7 +1,7 @@
 # 📊 System-Status Application-Fehler-Report
 
 **Skript:** `Citrix/System-Status-Application-Fehler-Report.ps1`  
-**Version:** 1.12 · **Autor:** Rocco Ammon
+**Version:** 1.13 · **Autor:** Rocco Ammon
 
 ---
 
@@ -44,7 +44,10 @@ Für jeden Server werden mehrere Metriken als **Ampel** dargestellt. **Alle Schw
 | **FSLogix-Dienste** | `Get-Service` (DisplayName *FSLogix*) | 🟢 Running · 🔴 Stopped | – |
 | **Citrix CVAD Registration** | Registry `HKLM\SOFTWARE\Citrix\VirtualDesktopAgent\State` (Value `Registered`) | 🟢 Registered · 🟡 Registering · 🔴 Unregistered | – |
 | **Citrix Wartungsmodus** | Registry `HKLM\SOFTWARE\Policies\Citrix\DesktopServer` (Value `MaintenanceMode`) | 🟢 Nein · 🟡 Wartung | – |
+| **WEM Sync** | WEM Agent Service Event 6007 (`TimeCreated`) | 🟢 ≤8h · 🔴 >8h | – |
 | **Medico Update-Version** | `Y:\updateservice.log` (neueste Datei) | 🟢 aktuell · 🔴 veraltet | `$EnableMedicoCheck` (ein/aus) |
+
+> 💡 Alle Ampeln verwenden **Fettschrift (font-weight:700)** für bessere Lesbarkeit.
 
 > 💡 Die `mcsdif.vhdx` ist die Write-Cache-Datei von Citrix PVS. Eine stark wachsende Datei
 > deutet auf viele Schreibzugriffe hin – möglicherweise ein Hinweis auf ein Problem.
@@ -104,9 +107,11 @@ Die generierte HTML-Datei enthält **Client-seitiges JavaScript** für:
 | **📊 Sessions-Box** | Aktive Sessions als Ampel-Box (grün/gelb/rot) |
 | **🛡️ FSLogix-Status** | Dienststatus farbig (Running=grün, Stopped=rot) |
 | **📦 Medico-Version** | Update-Version mit Rot-Markierung bei älteren Versionen |
-| **�🔇 Browser-Piepton** | Audio-Benachrichtigung bei neuen Event-Einträgen |
+| **⏰ WEM Sync** | Letzter Sync-Timestamp mit Alterserkennung (>8h = rot) |
+| **🔇 Browser-Piepton** | Audio-Benachrichtigung bei neuen Event-Einträgen |
 | **⏱ Countdown** | Im Intervall-Modus: Anzeige der Zeit bis zur nächsten Aktualisierung |
 | **🔄 Auto-Refresh** | Meta-Refresh-Tag aktualisiert die Seite automatisch |
+| **🔤 Fettschrift** | Alle Ampel-Werte in font-weight:700 für bessere Lesbarkeit |
 
 ---
 
