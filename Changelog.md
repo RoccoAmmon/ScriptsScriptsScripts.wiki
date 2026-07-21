@@ -43,7 +43,28 @@ Alle relevanten Änderungen an den Skripten in diesem Repository werden hier dok
 
 ## 📊 System-Status Application-Fehler-Report (`System-Status-Application-Fehler-Report.ps1`)
 
-### Version 1.13 (aktuell)
+### Version 1.16 (aktuell)
+
+- ✨ **GUI zur OU-Auswahl** – `-ShowOUPicker` öffnet eine WinForms-TreeView mit der gesamten AD-Struktur, Checkboxen für Mehrfachauswahl
+- ✨ **Mehrere OUs** – `-SearchBase` akzeptiert jetzt `[string[]]`; mehrere OUs per Semikolon trennbar
+- ✨ **C:-Laufwerk-Ampel** – zusätzliche Spalte für freien Speicherplatz auf C:\
+- ✨ **Semikolon als Trennzeichen** – vermeidet Konflikte mit Kommas in DistinguishedNames
+
+### Version 1.15
+
+- ✨ **`-SearchBase` auf `[string[]]` geändert** – mehrere OUs als Array oder via PowerShell-Syntax möglich
+- ✨ **`-ShowOUPicker`-Switch** – GUI zur Auswahl beliebig vieler OUs aus der AD-Struktur
+
+### Version 1.14
+
+- ✨ **Medico-Tabelle wird bei `$EnableMedicoCheck=$false` komplett übersprungen** (Datenaufbereitung + HTML-Ausgabe)
+
+### Version 1.13
+
+- ✨ **WEM Sync Alterserkennung** – Timestamp >8h alt = rote Ampel 🔴, sonst grün 🟢
+- ✨ **Fettschrift (font-weight:700)** in allen Ampeln – bessere Lesbarkeit
+- ✨ **WEM Sync als Ampel-Box** – einheitliches Erscheinungsbild mit allen anderen Statusfeldern
+- 🐛 **CSS/HTML-Syntax korrigiert** – Escape-Sequenzen und fehlende if/else-Struktur gefixt
 
 - ✨ **WEM Sync Alterserkennung** – Timestamp >8h alt = rote Ampel 🔴, sonst grün 🟢
 - ✨ **Fettschrift (font-weight:700)** in allen Ampeln – bessere Lesbarkeit

@@ -13,7 +13,7 @@ Dieses Repository enthält derzeit **zwei Hauptskripte** für unterschiedliche A
 | Bereich | Skript | Zweck |
 |---------|--------|-------|
 | 🖥️ Citrix | `Optimierung_Citrix_PVS.ps1` | Netzwerk- & Windows-Optimierung für PVS Target Devices |
-| 📊 Monitoring | `System-Status-Application-Fehler-Report.ps1` | Zentraler Fehler-Report über OU-Server als Live-HTML |
+| 📊 Monitoring | `System-Status-Application-Fehler-Report.ps1` | Zentraler Fehler-Report über eine oder mehrere OUs als Live-HTML |
 
 ---
 
@@ -21,7 +21,8 @@ Dieses Repository enthält derzeit **zwei Hauptskripte** für unterschiedliche A
 
 - 🔧 **Vollständiges Rollback** – Jede Optimierung kann rückgängig gemacht werden
 - 📡 **Live-Log GUI** mit farbiger Fortschrittsanzeige (WinForms)
-- 🟢🟡🔴 **Ampel-Status** für Speicherplatz, VHDX-Größe, RAM, **CPU** & **Pagefile**
+- 🟢🟡🔴 **Ampel-Status** für Speicherplatz (C:+D:), VHDX-Größe, RAM, **CPU** & **Pagefile**
+- 🖥️ **AD-GUI** – OUs per TreeView mit Checkboxen auswählen (`-ShowOUPicker`)
 - 🔄 **Auto-Refresh** des HTML-Reports per `-Interval`-Parameter
 - 🎨 **Farbige Hervorhebungen** im HTML-Report (EXE/DLL/Ausnahmecodes)
 - 🔍 **Interaktive Filter** im Browser (Server, Quelle, Volltextsuche)
@@ -65,7 +66,10 @@ ScriptsScriptsScripts/
 .\Citrix\System-Status-Application-Fehler-Report.ps1 `
     -SearchBase "OU=Servers,DC=domain,DC=local"
 
-# 4. Oder Citrix PVS Optimierung durchführen
+# 4. Oder mit AD-GUI mehrere OUs auswählen
+.\Citrix\System-Status-Application-Fehler-Report.ps1 -ShowOUPicker
+
+# 5. Oder Citrix PVS Optimierung durchführen
 .\Citrix\Optimierung_Citrix_PVS.ps1
 ```
 

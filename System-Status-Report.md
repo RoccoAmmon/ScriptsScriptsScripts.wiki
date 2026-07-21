@@ -1,14 +1,17 @@
 # 📊 System-Status Application-Fehler-Report
 
 **Skript:** `Citrix/System-Status-Application-Fehler-Report.ps1`  
-**Version:** 1.13 · **Autor:** Rocco Ammon
+**Version:** 1.16 · **Autor:** Rocco Ammon
 
 ---
 
 ## 📋 Übersicht
 
-Dieses Skript sammelt von **allen Servern einer Active Directory OU** die relevanten
-Eventlog-Einträge und exportiert sie als übersichtliche, **interaktive HTML-Datei**.
+Dieses Skript sammelt von **allen Servern einer oder mehrerer Active Directory OUs** die
+relevanten Eventlog-Einträge und exportiert sie als übersichtliche, **interaktive HTML-Datei**.
+
+Die OUs können entweder per Kommandozeile (`-SearchBase`, mehrere mit Semikolon getrennt) oder
+über eine **grafische AD-Auswahl** (`-ShowOUPicker`) angegeben werden.
 
 Optional läuft das Skript im **Intervall-Modus** (`-Interval`) und aktualisiert die Seite
 automatisch im Browser – ideal für **Dashboards** oder **Monitoring-Walls**.
@@ -35,6 +38,7 @@ Für jeden Server werden mehrere Metriken als **Ampel** dargestellt. **Alle Schw
 
 | Metrik | Quelle | Standard-Schwellwerte | Variable |
 |--------|--------|----------------------|----------|
+| **Freier Speicherplatz C:** | WMI `Win32_LogicalDisk` | 🟢 ≥20% · 🟡 10–20% · 🔴 <10% | `$ThresholdDiskFreeRed`, `$ThresholdDiskFreeYellow` |
 | **Freier Speicherplatz D:** | WMI `Win32_LogicalDisk` | 🟢 ≥20% · 🟡 10–20% · 🔴 <10% | `$ThresholdDiskFreeRed`, `$ThresholdDiskFreeYellow` |
 | **Größe `mcsdif.vhdx`** | Dateisystem (Invoke-Command) | 🟢 ≤20 GB · 🟡 20–30 GB · 🔴 >30 GB | `$ThresholdVhdxRed`, `$ThresholdVhdxYellow` |
 | **Freier Arbeitsspeicher** | WMI `Win32_OperatingSystem` | 🟢 ≥20% · 🟡 10–20% · 🔴 <10% | `$ThresholdMemFreeRed`, `$ThresholdMemFreeYellow` |
@@ -124,6 +128,19 @@ Die generierte HTML-Datei enthält **Client-seitiges JavaScript** für:
     -SearchBase "OU=Servers,DC=domain,DC=local"
 ```
 
+### Mehrere OUs per Semikolon
+
+```powershell
+.\Citrix\System-Status-Application-Fehler-Report.ps1 `
+    -SearchBase "OU=Servers,DC=dom,DC=local;OU=VDI,DC=dom,DC=local"
+```
+
+### AD-Struktur-GUI zur Auswahl
+
+```powershell
+.\Citrix\System-Status-Application-Fehler-Report.ps1 -ShowOUPicker
+```
+
 ### Automatische Aktualisierung alle 30 Minuten
 
 ```powershell
@@ -146,7 +163,8 @@ Die generierte HTML-Datei enthält **Client-seitiges JavaScript** für:
 
 | Parameter | Pflicht | Typ | Standard | Beschreibung |
 |-----------|:-------:|:---:|:--------:|--------------|
-| `-SearchBase` | ✅ | `string` | – | DistinguishedName der OU (z. B. `OU=Servers,DC=domain,DC=local`) |
+| `-SearchBase` | ❌ | `string[]` | – | Eine oder mehrere OUs (Semikolon getrennt: `"OU=A,DC=dom;OU=B,DC=dom"`) |
+| `-ShowOUPicker` | ❌ | `switch` | – | Öffnet eine GUI mit AD-TreeView zur Mehrfachauswahl (überschreibt `-SearchBase`) |
 | `-OutputPath` | ❌ | `string` | `SystemStatusReport.html` | Vollständiger Pfad zur Ausgabe-HTML |
 | `-DaysBack` | ❌ | `int` | `7` | Nur Einträge der letzten X Tage |
 | `-Interval` | ❌ | `int` | `0` | Intervall in Minuten (0 = einmalig, >0 = Dauerbetrieb) |
@@ -171,7 +189,7 @@ $ThresholdPageFileYellow = 75   # Pagefile-Auslastung über X% = gelb
 $ThresholdSessionRed     = 14   # Sessions über X = rot
 $ThresholdSessionYellow  = 11   # Sessions über X = gelb
 $EnableMedicoCheck       = $true     # Medico-Abfrage ein/aus
-$ThrottleLimit           = 15        # Parallele Server-Abfragen (1–32 empfohlen)
+$ThrottleLimit           = 20        # Parallele Server-Abfragen (1–32 empfohlen)
 ```
 
 **Einfach die Zahlen anpassen und das Skript erneut ausführen!**
