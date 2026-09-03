@@ -8,12 +8,13 @@ im Citrix-/Windows-Umfeld.
 
 ## 🧭 Übersicht
 
-Dieses Repository enthält derzeit **zwei Hauptskripte** für unterschiedliche Aufgaben:
+Dieses Repository enthält derzeit **drei Hauptskripte** für unterschiedliche Aufgaben:
 
 | Bereich | Skript | Zweck |
 |---------|--------|-------|
 | 🖥️ Citrix | `Optimierung_Citrix_PVS.ps1` | Netzwerk- & Windows-Optimierung für PVS Target Devices |
 | 📊 Monitoring | `System-Status-Application-Fehler-Report.ps1` | Zentraler Fehler-Report über eine oder mehrere OUs als Live-HTML |
+| 🧹 VMware | `VMware_Cleanup_GUI.ps1` | Bereinigung von VMware Tools Restbeständen mit GUI |
 
 ---
 
@@ -28,6 +29,9 @@ Dieses Repository enthält derzeit **zwei Hauptskripte** für unterschiedliche A
 - 🔍 **Interaktive Filter** im Browser (Server, Quelle, Volltextsuche)
 - 🛡️ **3-stufige Methode** zur Deaktivierung der NIC-Energieverwaltung
 - 💾 **FSLogix-Dienststatus** live pro Server in der Ampel-Tabelle
+- 🧹 **VMware-GUI-Bereinigung** – Dienste, Registry, Dateien, Programme, Treiber & Geräte
+- 🛡️ **Hyper-V-Schutz** – Microsoft-Virtualisierungs-Komponenten sind automatisch geschützt
+- 📝 **Detailliertes Desktop-Logging** aller Bereinigungsschritte
 
 ---
 
@@ -37,6 +41,7 @@ Dieses Repository enthält derzeit **zwei Hauptskripte** für unterschiedliche A
 |------|--------|
 | [🖥️ Citrix PVS Optimierung →](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Citrix-PVS-Optimierung) | Vollständige Dokumentation des PVS-Optimierungsskripts |
 | [📊 System-Status Report →](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/System-Status-Report) | Detaillierte Beschreibung des Monitoring-Reports |
+| [🧹 VMware-Bereinigung →](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/VMware-Bereinigung) | Dokumentation des VMware-Bereinigungs-Tools |
 | [⚙️ Voraussetzungen →](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Voraussetzungen) | Systemanforderungen, Module, Encoding |
 | [🐛 Fehlerbehebung →](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Fehlerbehebung) | Bekannte Probleme und Lösungen |
 | [📜 Changelog →](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Changelog) | Versionshistorie aller Skripte |
@@ -50,6 +55,8 @@ ScriptsScriptsScripts/
 ├── Citrix/
 │   ├── Optimierung_Citrix_PVS.ps1   # PVS Target Device Optimierung
 │   └── System-Status-Application-Fehler-Report.ps1  # HTML-Report
+├── VMware/
+│   └── VMware_Cleanup_GUI.ps1       # VMware-Reste-Bereinigung mit GUI
 ├── README.md                        # Projekt-README
 ├── LICENSE                          # MIT-Lizenz
 └── .gitignore
@@ -71,6 +78,9 @@ ScriptsScriptsScripts/
 
 # 5. Oder Citrix PVS Optimierung durchführen
 .\Citrix\Optimierung_Citrix_PVS.ps1
+
+# 6. Oder VMware-Reste bereinigen (GUI, als Administrator)
+.\VMware\VMware_Cleanup_GUI.ps1
 ```
 
 ---
