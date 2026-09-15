@@ -139,6 +139,44 @@ Alle relevanten Änderungen an den Skripten in diesem Repository werden hier dok
 
 ---
 
+## 🧹 VMware-Bereinigung (`VMware_Cleanup_GUI.ps1`)
+
+### Version 2.1 (aktuell)
+
+- ✨ **Kaskadierte Datei-Entfernung** für hartnäckige Verzeichnisse: Besitzübernahme via `takeown`/`icacls` → Beenden sperrender Prozesse → Löschen Datei für Datei → Vormerkung zum Löschen beim Neustart
+- ✨ **`Stop-ProcessesLockingPath`** – beendet Prozesse, die DLLs aus dem Zielpfad geladen haben
+- ✨ **`Stop-WmiProviderHosts`** – beendet `WmiPrvSE.exe` (VMware hält `vmStatsProvider.dll` dauerhaft geladen)
+- ✨ **`Register-DeleteOnReboot`** – trägt gesperrte Pfade in `PendingFileRenameOperations` ein
+- ✨ **`SeDebugPrivilege`** wird aktiviert – ohne das liefert `Process.Modules` für SYSTEM-Prozesse keine Treffer
+- ✨ **Erkanntes Betriebssystem** inkl. Build-Nummer in GUI und Log
+- ✨ **Autor und Versionsnummer** im GUI-Kopf und Fenstertitel
+- 🔧 `pnputil /remove-device` wird anhand der Build-Nummer (≥ 19041) statt anhand der Hilfeausgabe ausgewählt – sauberer Ablauf auf Server 2016/2019
+- 🐛 `C:\Program Files\VMware` blieb bestehen, weil `vmStatsProvider.dll` von `WmiPrvSE.exe` geladen war
+- 🐛 Fehlgeschlagene Datei-Entfernungen wurden fälschlich als „Erfolgreich" geloggt und gezählt
+
+### Version 2.0
+
+- ✨ **Versionsnummer** im Fenstertitel, im Log und im Skript-Header
+- ✨ **Kaskadierte Geräte-Entfernung** – pro Gerät werden mehrere Wege nacheinander versucht
+- ✨ **Besitzübernahme geschützter Registry-Keys** über `SeTakeOwnershipPrivilege`, `SeRestorePrivilege`, `SeBackupPrivilege` (P/Invoke auf `advapi32.dll`)
+- ✨ **Rekursives Löschen der Enum-Keys** inkl. aller Unterschlüssel via `DeleteSubKeyTree`
+- ✨ **`reg delete /f`** als letzter Fallback für nicht löschbare Geräte-Keys
+- 🔧 `pnputil /remove-device` wird nur noch ab Build 19041 (Server 2022) aufgerufen – Server 2016 (14393) und 2019 (17763) kennen den Schalter nicht
+- 🔧 Berechtigungen werden per SID (`S-1-5-32-544`) gesetzt statt per Kontoname – funktioniert auf lokalisierten Systemen
+- 🐛 Auf Server 2016/2019 wurden Geräte nicht entfernt (pnputil-Hilfe wurde als Erfolg gewertet)
+- 🐛 „Zugriff verweigert" beim Löschen der Enum-Keys (SYSTEM/TrustedInstaller-Besitz)
+- 🐛 Fehlgeschlagene Geräte-Entfernungen wurden fälschlich als „Erfolgreich" geloggt
+
+### Version 1.0
+
+- 🎉 Erste Veröffentlichung
+- GUI-basierte Erkennung und Entfernung von VMware-Tools-Resten (Dienste, Registry, Dateien, Programme, Treiber, PnP-Geräte)
+- Schutz von Hyper-V-/Microsoft-Virtualisierungs-Komponenten (grün markiert, nicht auswählbar)
+- Automatischer Neustart mit Administratorrechten (UAC)
+- Logging in eine Datei auf dem Desktop
+
+---
+
 ## Repository
 
 ### 2025
