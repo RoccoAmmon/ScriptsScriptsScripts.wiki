@@ -39,12 +39,12 @@ Dieses Repository enthält derzeit **drei Hauptskripte** für unterschiedliche A
 
 | Seite | Inhalt |
 |------|--------|
-| [🖥️ Citrix PVS Optimierung →](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Citrix-PVS-Optimierung) | Vollständige Dokumentation des PVS-Optimierungsskripts |
-| [📊 System-Status Report →](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/System-Status-Report) | Detaillierte Beschreibung des Monitoring-Reports |
-| [🧹 VMware-Bereinigung →](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/VMware-Bereinigung) | Dokumentation des VMware-Bereinigungs-Tools |
-| [⚙️ Voraussetzungen →](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Voraussetzungen) | Systemanforderungen, Module, Encoding |
-| [🐛 Fehlerbehebung →](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Fehlerbehebung) | Bekannte Probleme und Lösungen |
-| [📜 Changelog →](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Changelog) | Versionshistorie aller Skripte |
+| [🖥️ Citrix PVS Optimierung →](https://gitlab.com/RoccoAmmon/ScriptsScriptsScripts/-/wikis/Citrix-PVS-Optimierung) | Vollständige Dokumentation des PVS-Optimierungsskripts |
+| [📊 System-Status Report →](https://gitlab.com/RoccoAmmon/ScriptsScriptsScripts/-/wikis/System-Status-Report) | Detaillierte Beschreibung des Monitoring-Reports |
+| [🧹 VMware-Bereinigung →](https://gitlab.com/RoccoAmmon/ScriptsScriptsScripts/-/wikis/VMware-Bereinigung) | Dokumentation des VMware-Bereinigungs-Tools |
+| [⚙️ Voraussetzungen →](https://gitlab.com/RoccoAmmon/ScriptsScriptsScripts/-/wikis/Voraussetzungen) | Systemanforderungen, Module, Encoding |
+| [🐛 Fehlerbehebung →](https://gitlab.com/RoccoAmmon/ScriptsScriptsScripts/-/wikis/Fehlerbehebung) | Bekannte Probleme und Lösungen |
+| [📜 Changelog →](https://gitlab.com/RoccoAmmon/ScriptsScriptsScripts/-/wikis/Changelog) | Versionshistorie aller Skripte |
 
 ---
 

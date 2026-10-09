@@ -1,10 +1,10 @@
 # 📚 Navigation
 
-- [🏠 Home](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Home)
-- [🖥️ Citrix PVS Optimierung](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Citrix-PVS-Optimierung)
-- [📧 Outlook-Mail-Explorer](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Outlook-Suche)
-- [📊 System-Status Report](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/System-Status-Report)
-- [🧹 VMware-Bereinigung](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/VMware-Bereinigung)
-- [⚙️ Voraussetzungen](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Voraussetzungen)
-- [🐛 Fehlerbehebung](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Fehlerbehebung)
-- [📜 Changelog](https://github.com/RoccoAmmon/ScriptsScriptsScripts/wiki/Changelog)
+- [🏠 Home](https://gitlab.com/RoccoAmmon/ScriptsScriptsScripts/-/wikis/Home)
+- [🖥️ Citrix PVS Optimierung](https://gitlab.com/RoccoAmmon/ScriptsScriptsScripts/-/wikis/Citrix-PVS-Optimierung)
+- [📧 Outlook-Mail-Explorer](https://gitlab.com/RoccoAmmon/ScriptsScriptsScripts/-/wikis/Outlook-Suche)
+- [📊 System-Status Report](https://gitlab.com/RoccoAmmon/ScriptsScriptsScripts/-/wikis/System-Status-Report)
+- [🧹 VMware-Bereinigung](https://gitlab.com/RoccoAmmon/ScriptsScriptsScripts/-/wikis/VMware-Bereinigung)
+- [⚙️ Voraussetzungen](https://gitlab.com/RoccoAmmon/ScriptsScriptsScripts/-/wikis/Voraussetzungen)
+- [🐛 Fehlerbehebung](https://gitlab.com/RoccoAmmon/ScriptsScriptsScripts/-/wikis/Fehlerbehebung)
+- [📜 Changelog](https://gitlab.com/RoccoAmmon/ScriptsScriptsScripts/-/wikis/Changelog)

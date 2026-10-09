@@ -141,7 +141,7 @@ Get-ADOrganizationalUnit -Filter * -Properties DistinguishedName | Select-Object
 
 ## 📞 Support
 
-Bei weiteren Problemen bitte ein **Issue** im GitHub-Repository eröffnen mit:
+Bei weiteren Problemen bitte ein **Issue** im GitLab-Repository eröffnen mit:
 1. Fehlerbeschreibung
 2. PowerShell-Version (`$PSVersionTable.PSVersion`)
 2. Betriebssystem
